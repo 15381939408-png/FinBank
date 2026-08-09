@@ -1,0 +1,29 @@
+{% extends "app.html" %}
+{% block title %}账户概览 · FinBank{% endblock %}
+{% block page_title %}早上好，欢迎回来{% endblock %}
+{% block page_description %}在一个安全的视图中查看账户、余额与常用银行服务。{% endblock %}
+{% block bank_content %}
+<section class="hero">
+  <div class="grid">
+    <div><p class="muted">账户数量</p><div class="balance" id="account-count" data-testid="account-count">0</div></div>
+    <div><p class="muted">支持币种</p><div class="balance">CNY · USD · EUR</div></div>
+    <div><p class="muted">服务状态</p><div><span class="status">运行正常</span></div></div>
+  </div>
+</section>
+<section>
+  <div class="page-header"><div><h2>我的账户</h2><p class="muted">实时余额与账户状态</p></div><a class="button" href="/accounts" data-testid="manage-accounts">管理账户</a></div>
+  <div id="accounts" class="grid" data-testid="account-list"></div>
+</section>
+<section class="card">
+  <h2>快捷服务</h2>
+  <div class="grid">
+    <a class="button secondary" href="/deposits">存入资金</a><a class="button secondary" href="/transfers">发起转账</a><a class="button secondary" href="/cards">管理卡片</a><a class="button secondary" href="/transactions">查看明细</a>
+  </div>
+</section>
+{% endblock %}
+{% block page_scripts %}
+<script>
+async function refresh(){const accounts=await api('/accounts');document.querySelector('#account-count').textContent=accounts.length;document.querySelector('#accounts').innerHTML=accounts.length?accounts.map(a=>`<article class="card" data-testid="account-card"><p class="eyebrow">${a.currency} ACCOUNT</p><div class="balance">${money(a.balance,a.currency)}</div><p>${a.account_no}</p><span class="status">${a.status}</span></article>`).join(''):'<div class="empty">还没有账户，请先创建一个多币种账户。</div>'}
+refresh();
+</script>
+{% endblock %}

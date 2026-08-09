@@ -1,0 +1,14 @@
+{% extends "app.html" %}
+{% block title %}卡片管理 · FinBank{% endblock %}
+{% block page_title %}借记卡管理{% endblock %}
+{% block page_description %}创建测试借记卡、设置每日限额并管理启用或冻结状态。{% endblock %}
+{% block bank_content %}
+<div class="grid"><section class="card"><h2>申请新卡</h2><form id="card-form"><label>绑定账户<select id="card-account" data-testid="card-account"></select></label><label>每日支付限额<input id="card-limit" type="number" value="1000" data-testid="card-limit"></label><button data-testid="card-submit">创建虚拟卡</button></form></section><section><div id="cards" class="grid" data-testid="card-list"></div></section></div>
+{% endblock %}
+{% block page_scripts %}
+<script>
+async function changeStatus(id,status){try{await api('/cards/'+id+'/status',{method:'PATCH',body:JSON.stringify({status})});toast('卡片状态已更新');await refresh()}catch(err){toast(err.message)}}
+async function refresh(){const [accounts,cards]=await Promise.all([api('/accounts'),api('/cards')]);document.querySelector('#card-account').innerHTML=accountOptions(accounts);document.querySelector('#cards').innerHTML=cards.length?cards.map(c=>`<article class="card" data-testid="card-item" style="background:linear-gradient(135deg,#0b1f3a,#2563eb);color:white"><p>FinBank Debit</p><div class="balance">•••• ${c.last_four}</div><p>每日限额 ${c.daily_limit}</p><span class="status ${c.status==='FROZEN'?'frozen':''}">${c.status}</span><br><button class="secondary" onclick="changeStatus(${c.id},'${c.status==='ACTIVE'?'FROZEN':'ACTIVE'}')" data-testid="card-status-toggle">${c.status==='ACTIVE'?'冻结':'启用'}</button></article>`).join(''):'<div class="empty">暂无卡片</div>'}
+submit('#card-form',()=>api('/cards',{method:'POST',body:JSON.stringify({account_id:+document.querySelector('#card-account').value,daily_limit:document.querySelector('#card-limit').value})}));refresh();
+</script>
+{% endblock %}

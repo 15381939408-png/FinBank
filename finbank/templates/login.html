@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}登录 · FinBank{% endblock %}
+{% block nav %}<a href="/register">注册</a>{% endblock %}
+{% block content %}
+<div class="card" style="max-width:460px;margin:auto">
+  <h1>登录</h1>
+  {% if error %}<p class="error" data-testid="login-error">{{ error }}</p>{% endif %}
+  <form method="post" action="/login" data-testid="login-form">
+    <label>邮箱<input name="email" type="email" required data-testid="email-input"></label>
+    <label>密码<input name="password" type="password" required data-testid="password-input"></label>
+    <button type="submit" data-testid="login-submit">登录</button>
+  </form>
+</div>
+{% endblock %}
+

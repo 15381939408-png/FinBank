@@ -1,0 +1,16 @@
+{% extends "app.html" %}
+{% block title %}资金存入 · FinBank{% endblock %}
+{% block page_title %}资金存入{% endblock %}
+{% block page_description %}向指定账户模拟入金，并生成可审计的贷方账务流水。{% endblock %}
+{% block bank_content %}
+<div class="grid">
+  <section class="card"><h2>存款信息</h2><form id="deposit-form"><label>存入账户<select id="deposit-account" data-testid="deposit-account"></select></label><label>存款金额<input id="deposit-amount" type="number" step="0.0001" required placeholder="0.00" data-testid="deposit-amount"></label><button id="deposit-submit" data-testid="deposit-submit">确认存款</button></form></section>
+  <section class="card"><h2>安全提示</h2><p class="muted">本功能只用于自动化测试教学，不连接真实银行或支付渠道。</p><p>每次提交都会携带唯一幂等键，防止重复入账。</p><a class="button secondary" href="/transactions">查看账务明细</a></section>
+</div>
+{% endblock %}
+{% block page_scripts %}
+<script>
+async function refresh(){const rows=await api('/accounts');document.querySelector('#deposit-account').innerHTML=accountOptions(rows);document.querySelector('#deposit-submit').disabled=!rows.length}
+submit('#deposit-form',()=>api('/deposits',{method:'POST',headers:{'Idempotency-Key':crypto.randomUUID()},body:JSON.stringify({account_id:+document.querySelector('#deposit-account').value,amount:document.querySelector('#deposit-amount').value})}));refresh();
+</script>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "app.html" %}
+{% block title %}支付校验 · FinBank{% endblock %}
+{% block page_title %}支付校验{% endblock %}
+{% block page_description %}模拟商户支付授权，验证卡片状态、币种、余额和每日限额。{% endblock %}
+{% block bank_content %}
+<div class="grid"><section class="card"><h2>支付请求</h2><form id="payment-form"><label>支付卡片<select id="payment-card" data-testid="payment-card"></select></label><label>商户名称<input id="merchant" value="Demo Store" data-testid="merchant"></label><label>支付金额<input id="payment-amount" type="number" step="0.0001" data-testid="payment-amount"></label><label>交易币种<select id="payment-currency" data-testid="payment-currency"><option>CNY</option><option>USD</option><option>EUR</option></select></label><button data-testid="payment-submit">校验支付</button></form></section><section class="card"><h2>校验结果</h2><div id="payment-result" class="empty" data-testid="payment-result">提交支付请求后，此处显示批准或拒绝结果。</div></section></div>
+{% endblock %}
+{% block page_scripts %}
+<script>
+async function refresh(){const cards=await api('/cards');document.querySelector('#payment-card').innerHTML=cards.map(c=>`<option value="${c.id}">•••• ${c.last_four} · ${c.status}</option>`).join('')}
+submit('#payment-form',async()=>{const result=await api('/payments/validate',{method:'POST',body:JSON.stringify({card_id:+document.querySelector('#payment-card').value,merchant:document.querySelector('#merchant').value,amount:document.querySelector('#payment-amount').value,currency:document.querySelector('#payment-currency').value})});const box=document.querySelector('#payment-result');box.className='card';box.innerHTML=`<p class="eyebrow">VALIDATION RESULT</p><div class="balance">${result.result}</div><p>${result.amount} ${result.currency}</p><p class="muted">${result.reason||'所有校验规则均已通过'}</p>`});refresh();
+</script>
+{% endblock %}

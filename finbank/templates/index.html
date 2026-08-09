@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}FinBank Virtual Bank{% endblock %}
+{% block nav %}<a data-testid="login-link" href="/login">登录</a><a data-testid="register-link" href="/register">注册</a>{% endblock %}
+{% block content %}
+<div class="hero">
+  <p class="muted">AUTOMATION TESTING PORTFOLIO</p>
+  <h1>可测试、可观察、可复现的虚拟银行</h1>
+  <p>覆盖多币种账户、同/跨币种转账、数据库流水一致性、卡片与支付校验。</p>
+  <a class="button" href="/register" data-testid="get-started">开始体验</a>
+</div>
+{% endblock %}
+

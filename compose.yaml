@@ -1,0 +1,33 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: finbank
+      MYSQL_USER: finbank
+      MYSQL_PASSWORD: finbank
+      MYSQL_ROOT_PASSWORD: root
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    ports: ["3306:3306"]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes: ["mysql-data:/var/lib/mysql"]
+  app:
+    build: .
+    environment:
+      APP_ENV: test
+      APP_SECRET: compose-only-development-secret
+      DATABASE_URL: mysql+pymysql://finbank:finbank@mysql:3306/finbank?charset=utf8mb4
+    ports: ["8000:8000"]
+    depends_on:
+      mysql:
+        condition: service_healthy
+  chrome:
+    image: selenium/standalone-chrome:latest
+    shm_size: 2gb
+    ports: ["4444:4444", "7900:7900"]
+volumes:
+  mysql-data:
+

@@ -1,0 +1,44 @@
+name: FinBank CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  api-db:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[test]"
+      - run: ruff check finbank automation tests
+      - run: black --check finbank automation tests
+      - run: pytest -m "unit or api or db" --alluredir=artifacts/allure-results --cov=finbank --cov-report=term-missing
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: api-db-allure-results
+          path: artifacts/
+
+  chrome-ui:
+    runs-on: ubuntu-latest
+    env:
+      RUN_UI: "true"
+      HEADLESS: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[test]"
+      - run: pytest -m "ui or e2e" --alluredir=artifacts/allure-results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chrome-allure-and-failures
+          path: artifacts/
+

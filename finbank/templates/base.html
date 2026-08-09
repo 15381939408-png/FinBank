@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}FinBank{% endblock %}</title>
+  <style>
+    :root { --navy:#0b1f3a; --navy-2:#132d4f; --blue:#2563eb; --blue-soft:#eaf1ff; --bg:#f3f6fb; --red:#b91c1c; --green:#087f5b; --border:#dbe4f0; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter,"Segoe UI",Arial,sans-serif; background:var(--bg); color:#172033; }
+    nav { background:var(--navy); color:white; min-height:68px; padding:14px 5%; display:flex; gap:24px; align-items:center; }
+    nav a { color:white; text-decoration:none; }
+    nav .brand { font-size:23px; font-weight:800; margin-right:auto; letter-spacing:-.5px; }
+    main { width:min(1120px,92%); margin:32px auto; }
+    .hero,.card { background:white; border:1px solid #e8edf5; border-radius:16px; padding:26px; box-shadow:0 8px 28px #10233f0d; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; }
+    input,select,button { width:100%; padding:12px; margin:7px 0 15px; border:1px solid #cbd5e1; border-radius:9px; font:inherit; }
+    button,.button { background:var(--blue); color:white; border:0; cursor:pointer; padding:12px 20px; border-radius:9px; text-decoration:none; display:inline-block; width:auto; font-weight:600; }
+    button:hover,.button:hover { filter:brightness(.96); }
+    button.secondary,.button.secondary { background:white; color:var(--navy); border:1px solid var(--border); }
+    table { width:100%; border-collapse:collapse; }
+    th,td { text-align:left; border-bottom:1px solid #e2e8f0; padding:13px 10px; }
+    th { color:#64748b; font-size:13px; text-transform:uppercase; }
+    .error { color:var(--red); }
+    .muted { color:#64748b; }
+    .balance { font-size:26px; font-weight:700; }
+    .eyebrow { margin:0 0 8px; color:var(--blue); font-weight:700; font-size:12px; letter-spacing:1.2px; text-transform:uppercase; }
+    .page-header { display:flex; justify-content:space-between; align-items:flex-end; gap:20px; margin-bottom:22px; }
+    .page-header h1 { margin:0 0 8px; font-size:30px; }
+    .page-header p { margin:0; }
+    .empty { color:#64748b; text-align:center; padding:32px 12px; border:1px dashed #cbd5e1; border-radius:12px; }
+    .status { display:inline-flex; padding:5px 9px; border-radius:999px; background:#e8f7f1; color:var(--green); font-size:12px; font-weight:700; }
+    .status.frozen { background:#feecec; color:var(--red); }
+    section { margin-bottom:24px; }
+    #toast { position:fixed; right:24px; bottom:24px; padding:14px 20px; background:#172033; color:white; border-radius:8px; display:none; }
+    @media (max-width:760px) { nav { padding:12px 4%; } main { width:94%; margin:22px auto; } .page-header { align-items:flex-start; flex-direction:column; } }
+  </style>
+</head>
+<body>
+  <nav><a class="brand" href="/">FinBank</a>{% block nav %}{% endblock %}</nav>
+  <main>{% block content %}{% endblock %}</main>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

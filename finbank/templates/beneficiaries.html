@@ -1,0 +1,17 @@
+{% extends "app.html" %}
+{% block title %}收款人管理 · FinBank{% endblock %}
+{% block page_title %}收款人管理{% endblock %}
+{% block page_description %}保存常用收款账户，转账前必须先建立有效的收款人关系。{% endblock %}
+{% block bank_content %}
+<div class="grid">
+  <section class="card"><h2>添加收款人</h2><form id="beneficiary-form"><label>收款人名称<input id="beneficiary-name" required data-testid="beneficiary-name"></label><label>FinBank 账号<input id="beneficiary-account" required data-testid="beneficiary-account"></label><button data-testid="beneficiary-submit">保存收款人</button></form></section>
+  <section class="card"><h2>已保存的收款人</h2><div id="beneficiaries" data-testid="beneficiary-list"></div></section>
+</div>
+{% endblock %}
+{% block page_scripts %}
+<script>
+async function removeBeneficiary(id){try{await api('/beneficiaries/'+id,{method:'DELETE'});toast('收款人已删除');await refresh()}catch(err){toast(err.message)}}
+async function refresh(){const rows=await api('/beneficiaries');document.querySelector('#beneficiaries').innerHTML=rows.length?rows.map(b=>`<div style="padding:14px 0;border-bottom:1px solid #e2e8f0"><b>${b.name}</b><p class="muted">${b.account_no} · ${b.status}</p><button class="secondary" onclick="removeBeneficiary(${b.id})" data-testid="beneficiary-delete">删除</button></div>`).join(''):'<div class="empty">暂无收款人</div>'}
+submit('#beneficiary-form',()=>api('/beneficiaries',{method:'POST',body:JSON.stringify({name:document.querySelector('#beneficiary-name').value,account_no:document.querySelector('#beneficiary-account').value})}));refresh();
+</script>
+{% endblock %}

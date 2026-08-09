@@ -1,0 +1,20 @@
+{% extends "app.html" %}
+{% block title %}账户管理 · FinBank{% endblock %}
+{% block page_title %}多币种账户{% endblock %}
+{% block page_description %}分别管理人民币、美元与欧元账户，每种币种仅可开立一个账户。{% endblock %}
+{% block bank_content %}
+<section class="card">
+  <h2>开立新账户</h2>
+  <form id="account-form" class="grid">
+    <label>账户币种<select id="currency" data-testid="currency-select"><option>CNY</option><option>USD</option><option>EUR</option></select></label>
+    <div><label>&nbsp;</label><button data-testid="create-account">创建账户</button></div>
+  </form>
+</section>
+<section><h2>我的账户</h2><div id="accounts" class="grid" data-testid="account-list"></div></section>
+{% endblock %}
+{% block page_scripts %}
+<script>
+async function refresh(){const rows=await api('/accounts');document.querySelector('#accounts').innerHTML=rows.length?rows.map(a=>`<article class="card" data-testid="account-card"><p class="eyebrow">${a.currency} ACCOUNT</p><div class="balance">${money(a.balance,a.currency)}</div><p class="muted">账号 ${a.account_no}</p><span class="status">${a.status}</span></article>`).join(''):'<div class="empty">暂无账户</div>'}
+submit('#account-form',()=>api('/accounts',{method:'POST',body:JSON.stringify({currency:document.querySelector('#currency').value})}));refresh();
+</script>
+{% endblock %}

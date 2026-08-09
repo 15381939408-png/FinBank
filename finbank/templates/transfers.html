@@ -1,0 +1,16 @@
+{% extends "app.html" %}
+{% block title %}转账汇款 · FinBank{% endblock %}
+{% block page_title %}转账汇款{% endblock %}
+{% block page_description %}支持同币种及跨币种转账，跨币种交易按照固定测试汇率结算。{% endblock %}
+{% block bank_content %}
+<div class="grid">
+  <section class="card"><h2>转账信息</h2><form id="transfer-form"><label>转出账户<select id="transfer-account" data-testid="transfer-account"></select></label><label>收款人<select id="transfer-beneficiary" data-testid="transfer-beneficiary"></select></label><label>收款账号<input id="transfer-target" required data-testid="transfer-target"></label><label>转账金额<input id="transfer-amount" type="number" step="0.0001" required data-testid="transfer-amount"></label><button data-testid="transfer-submit">确认转账</button></form></section>
+  <section class="card"><h2>交易说明</h2><p>系统会依次校验账户状态、收款人关系、余额和币种。</p><p class="muted">成功交易同时写入转出、转入余额与双边流水；失败交易完整回滚。</p><div id="rate-list" data-testid="rate-list"></div></section>
+</div>
+{% endblock %}
+{% block page_scripts %}
+<script>
+async function refresh(){const [accounts,beneficiaries,rates]=await Promise.all([api('/accounts'),api('/beneficiaries'),api('/fx/rates')]);document.querySelector('#transfer-account').innerHTML=accountOptions(accounts);document.querySelector('#transfer-beneficiary').innerHTML='<option value="">手动输入账号</option>'+beneficiaries.map(b=>`<option value="${b.account_no}">${b.name} · ${b.account_no}</option>`).join('');document.querySelector('#rate-list').innerHTML='<p class="eyebrow">参考汇率</p>'+rates.slice(0,6).map(r=>`<p>${r.base_currency}/${r.quote_currency} <b>${r.rate}</b></p>`).join('');document.querySelector('#transfer-beneficiary').onchange=e=>{if(e.target.value)document.querySelector('#transfer-target').value=e.target.value}}
+submit('#transfer-form',()=>api('/transfers',{method:'POST',headers:{'Idempotency-Key':crypto.randomUUID()},body:JSON.stringify({from_account_id:+document.querySelector('#transfer-account').value,to_account_no:document.querySelector('#transfer-target').value,amount:document.querySelector('#transfer-amount').value})}));refresh();
+</script>
+{% endblock %}

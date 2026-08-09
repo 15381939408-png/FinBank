@@ -1,0 +1,14 @@
+{% extends "app.html" %}
+{% block title %}交易明细 · FinBank{% endblock %}
+{% block page_title %}交易明细{% endblock %}
+{% block page_description %}按账户查询不可变账务流水，核对每笔业务后的账户余额。{% endblock %}
+{% block bank_content %}
+<section class="card"><label>查询账户<select id="transaction-account" data-testid="transaction-account"></select></label></section>
+<section class="card"><div style="overflow:auto"><table data-testid="transaction-list"><thead><tr><th>业务类型</th><th>方向</th><th>金额</th><th>币种</th><th>交易后余额</th></tr></thead><tbody id="transactions"></tbody></table></div><div id="transaction-empty" class="empty">请选择账户查看交易记录</div></section>
+{% endblock %}
+{% block page_scripts %}
+<script>
+async function loadTransactions(id){const rows=await api('/accounts/'+id+'/transactions');document.querySelector('#transactions').innerHTML=rows.map(t=>`<tr data-testid="transaction-row"><td>${t.business_type}</td><td><span class="status ${t.direction==='DEBIT'?'frozen':''}">${t.direction}</span></td><td>${t.amount}</td><td>${t.currency}</td><td>${t.balance_after}</td></tr>`).join('');document.querySelector('#transaction-empty').style.display=rows.length?'none':'block'}
+async function refresh(){const accounts=await api('/accounts');const select=document.querySelector('#transaction-account');select.innerHTML=accountOptions(accounts);select.onchange=()=>loadTransactions(select.value);if(accounts.length)loadTransactions(accounts[0].id)}refresh();
+</script>
+{% endblock %}
