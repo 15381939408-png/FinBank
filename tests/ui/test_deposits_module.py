@@ -17,7 +17,10 @@ def test_valid_deposit_from_ui(ui_user, amount: str) -> None:  # type: ignore[no
     # Act：通过 Selenium 在存款页面输入金额并提交。
     page.deposit(amount)
     # Assert：API 查询到的余额必须与页面提交金额完全一致。
-    assert api.get(f"/api/v1/accounts/{account['id']}").json()["data"]["balance"] == f"{Decimal(amount):.4f}"
+    assert (
+        api.get(f"/api/v1/accounts/{account['id']}").json()["data"]["balance"]
+        == f"{Decimal(amount):.4f}"
+    )
 
 
 @pytest.mark.ui

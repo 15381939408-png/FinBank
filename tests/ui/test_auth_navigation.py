@@ -20,7 +20,9 @@ def test_home_page_has_product_message(driver, live_server_url) -> None:  # type
 
 
 @pytest.mark.ui
-@pytest.mark.parametrize(("testid", "expected"), [("login-link", "/login"), ("register-link", "/register")])
+@pytest.mark.parametrize(
+    ("testid", "expected"), [("login-link", "/login"), ("register-link", "/register")]
+)
 def test_home_navigation(driver, live_server_url, testid: str, expected: str) -> None:  # type: ignore[no-untyped-def]
     page = BasePage(driver, live_server_url)
     page.open("/")
@@ -47,7 +49,16 @@ def test_invalid_login_shows_error(driver, live_server_url, password: str) -> No
     assert page.visible("login-error")
 
 
-BANK_PAGES = ["/dashboard", "/accounts", "/deposits", "/beneficiaries", "/transfers", "/transactions", "/cards", "/payments"]
+BANK_PAGES = [
+    "/dashboard",
+    "/accounts",
+    "/deposits",
+    "/beneficiaries",
+    "/transfers",
+    "/transactions",
+    "/cards",
+    "/payments",
+]
 
 
 @pytest.mark.ui
