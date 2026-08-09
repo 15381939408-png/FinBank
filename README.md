@@ -74,4 +74,5 @@ $env:RUN_UI="true"
 .\.venv\Scripts\python.exe -m pytest tests\ui\test_payments_module.py -v
 ```
 
-建议先阅读 [`FinBank 自动化测试学习与使用指南`](docs/learning-guide.md)，再查看 [`架构设计`](docs/architecture.md)、[`用例矩阵`](docs/case-matrix.md)、[`测试计划`](docs/test-plan.md) 和 [`面试复盘`](docs/learning-and-interview.md)。
+建议先阅读 [`FinBank 自动化测试学习与使用指南`](docs/learning-guide.md)，再查看 [`架构设计`](docs/architecture.md)、[`用例矩阵`](docs/case-matrix.md)、[`测试计划`](docs/test-plan.md) 
+
